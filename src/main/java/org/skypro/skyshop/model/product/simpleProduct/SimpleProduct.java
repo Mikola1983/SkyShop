@@ -20,15 +20,12 @@ public class SimpleProduct extends Product {
     public String getTitle() {
         return super.getTitle();
     }
-
     public int getPrice() {
         return price;
     }
-
     public String toString() {
         return getTitle() + ": " + price;
     }
-
     public boolean isSpecial() {
         return false;
     }

@@ -31,19 +31,16 @@ public abstract class Product implements Searchable {
     public UUID getId() {
         return id;
     }
-
     @Override
     @JsonIgnore
     public String searchTerm() {
         return this.title;
     }
-
     @Override
     @JsonIgnore
     public String contentType() {
         return "PRODUCT";
     }
-
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -51,7 +48,6 @@ public abstract class Product implements Searchable {
         Product product = (Product) obj;
         return Objects.equals(title, product.title);
     }
-
     @Override
     public int hashCode() {
         return Objects.hash(title);

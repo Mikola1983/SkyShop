@@ -16,7 +16,6 @@ public class SearchService {
     public SearchService(StorageService storageService) {
         this.storageService = storageService;
     }
-
     public List<Searchable> getAllSearchableItems() {
         List<Searchable> allItems = new ArrayList<>();
         // Получаем все продукты
@@ -28,7 +27,6 @@ public class SearchService {
         allItems.addAll(articles);
         return allItems;
     }
-
     public List<SearchResult> search(String query) {
         // Проверяем, что запрос не null и не пустой
         if (query == null || query.trim().isEmpty()) {
@@ -44,11 +42,9 @@ public class SearchService {
                 .map(SearchResult::fromSearchable)
                 .collect(Collectors.toList());
     }
-
     private List<Searchable> getProducts() {
         return new ArrayList<>(storageService.getAllProducts());
     }
-
     private List<Searchable> getArticles() {
         return new ArrayList<>(storageService.getAllArticles());
     }
