@@ -20,20 +20,16 @@ public class DiscountedProduct extends Product {
             this.discount = discount;
         }
     }
-
     @Override
     public String getTitle() {
         return super.getTitle();
     }
-
     public int getPrice() {
         return price - (discount * (price / 100));
     }
-
     public String toString() {
         return getTitle() + ": " + (price - (discount * (price / 100))) + " (скидка " + discount + "%)";
     }
-
     public boolean isSpecial() {
         return true;
     }

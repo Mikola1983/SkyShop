@@ -41,10 +41,12 @@ public class StorageService {
         articleMap.put(UUID.randomUUID(), new Article("Ноутбук", "Как выбрать игровой ноутбук"));
     }
 
+    // Получение всех продуктов
     public Collection<Product> getAllProducts() {
         return productMap.values();
     }
 
+    // Получение всех статей
     public Collection<Article> getAllArticles() {
         return articleMap.values();
     }

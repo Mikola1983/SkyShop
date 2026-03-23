@@ -22,17 +22,14 @@ public class ShopController {
         this.storageService = storageService;
         this.searchService = searchService;
     }
-
     @GetMapping("/products")
     public Collection<Product> getProducts() {
         return storageService.getAllProducts();
     }
-
     @GetMapping("/articles")
     public Collection<Article> getArticles() {
         return storageService.getAllArticles();
     }
-
     @GetMapping("/search")
     public ResponseEntity<List<SearchResult>> search(
             @RequestParam(name = "pattern", required = true) String pattern) {
