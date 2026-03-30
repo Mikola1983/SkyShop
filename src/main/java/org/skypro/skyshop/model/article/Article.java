@@ -25,24 +25,20 @@ public final class Article implements Searchable {
     public UUID getId() {
         return id;
     }
-
     @Override
     public String toString() {
         return titleProduct + ":" + descriptionProduct;
     }
-
     @Override
     @JsonIgnore
     public String searchTerm() {
         return this.titleProduct + " " + this.descriptionProduct;
     }
-
     @Override
     @JsonIgnore
     public String contentType() {
         return "ARTICLE";
     }
-
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
