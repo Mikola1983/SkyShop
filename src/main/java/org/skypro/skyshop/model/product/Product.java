@@ -10,8 +10,8 @@ public abstract class Product implements Searchable {
     private String title;
     private final UUID id;
 
-    public Product(String title) {
-        this.id = UUID.randomUUID();
+    public Product(String title, UUID id) {
+        this.id = id;
         // Проверка корректности ввода имени продукта
         if (title.isBlank()) {
             throw new IllegalArgumentException("Не указано название продукта!");
