@@ -1,5 +1,6 @@
-package org.skypro.skyshop.model.service;
+package org.skypro.skyshop.service;
 
+import org.skypro.skyshop.exception.NoSuchProductException;
 import org.skypro.skyshop.model.basket.BasketItem;
 import org.skypro.skyshop.model.basket.ProductBasket;
 import org.skypro.skyshop.model.basket.UserBasket;
@@ -25,12 +26,13 @@ public class BasketService {
 
     // Добавление товара в корзину
     public void addProductToBasket(UUID id) {
-        Optional<Product> productOptional = storageService.getProductById(id);
-        if (productOptional.isEmpty()) {
-            throw new IllegalArgumentException("Товар с ID " + id + " не найден");
+        try {
+            Product product = storageService.getProductById(id);
+            System.out.println("Товар найден: " + product.getTitle());
+            basket.addProduct(id);
+        } catch (NoSuchProductException e) {
+            throw new IllegalArgumentException("Товар с ID " + id + " не найден", e);
         }
-        System.out.println("Товар найден: " + productOptional.get().getTitle());
-        basket.addProduct(id);
     }
 
     // текущее состояние корзины
@@ -45,11 +47,12 @@ public class BasketService {
                 .map(entry -> {
                     UUID productId = entry.getKey();
                     int quantity = entry.getValue();
-                    Optional<Product> productOptional = storageService.getProductById(productId);
-                    Product product = productOptional.orElseThrow(
-                            () -> new IllegalArgumentException("Продукт с ID " + productId + " отсутствует в хранилище")
-                    );
-                    return new BasketItem(product, quantity);
+                    try {
+                        Product product = storageService.getProductById(productId);
+                        return new BasketItem(product, quantity);
+                    } catch (NoSuchProductException e) {
+                        throw new RuntimeException("Продукт с ID " + productId + " отсутствует в хранилище", e);
+                    }
                 })
                 .collect(Collectors.toList());
         return new UserBasket(basketItems);

@@ -1,6 +1,7 @@
-package org.skypro.skyshop.model.service;
+package org.skypro.skyshop.service;
 
 import org.skypro.skyshop.model.article.Article;
+import org.skypro.skyshop.exception.NoSuchProductException;
 import org.skypro.skyshop.model.product.discountedProduct.DiscountedProduct;
 import org.skypro.skyshop.model.product.fixPriceProduct.FixPriceProduct;
 import org.skypro.skyshop.model.product.Product;
@@ -57,8 +58,12 @@ public class StorageService {
     }
 
     // добавление продукта в корзину
-    public Optional<Product> getProductById(UUID id) {
-        return Optional.ofNullable(availableProducts.get(id));
+    public Product getProductById(UUID id) {
+        Product product = availableProducts.get(id);
+        if (product == null) {
+            throw new NoSuchProductException("Товар с ID " + id + " не найден в хранилище");
+        }
+        return product;
     }
 
 }
