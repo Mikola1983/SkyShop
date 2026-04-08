@@ -10,8 +10,8 @@ public abstract class Product implements Searchable {
     private String title;
     private final UUID id;
 
-    public Product(String title) {
-        this.id = UUID.randomUUID();
+    public Product(String title, UUID id) {
+        this.id = id;
         // Проверка корректности ввода имени продукта
         if (title.isBlank()) {
             throw new IllegalArgumentException("Не указано название продукта!");
@@ -31,19 +31,16 @@ public abstract class Product implements Searchable {
     public UUID getId() {
         return id;
     }
-
     @Override
     @JsonIgnore
     public String searchTerm() {
         return this.title;
     }
-
     @Override
     @JsonIgnore
     public String contentType() {
         return "PRODUCT";
     }
-
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -51,7 +48,6 @@ public abstract class Product implements Searchable {
         Product product = (Product) obj;
         return Objects.equals(title, product.title);
     }
-
     @Override
     public int hashCode() {
         return Objects.hash(title);
