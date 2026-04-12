@@ -15,5 +15,4 @@ public interface Searchable {
     }
 
     String getTitle();
-
 }
